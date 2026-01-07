@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AlmelaDENT - Gestor de Citas</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <!-- Hoja de estilos general -->
+    <link rel="stylesheet" href="assets/css/estilo.css" />
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-content">
+            <img src="assets/img/logo.png" alt="AlmelaDENT Clínica Dental" class="logo-img" />
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card card-form hidden" id="formCita" aria-labelledby="titulo-formulario">
+            <header class="card-header">
+                <h2 id="titulo-formulario"></h2>
+                <button type="button" id="btnCerrarForm" class="btn-close" aria-label="Cerrar formulario">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </header>
+
+            <form id="citaForm" novalidate>
+                <input type="hidden" id="cita_id" value="0" />
+
+                <div class="row">
+                    <div class="field" style="grid-column: span 6">
+                        <label for="fechaHora">Fecha y hora</label>
+                        <input id="fechaHora" type="datetime-local" required />
+                        <div class="error-msg" data-error-for="fechaHora"></div>
+                    </div>
+                    <div class="field" style="grid-column: span 6">
+                        <label for="dni">DNI</label>
+                        <input id="dni" type="text" placeholder="12345678Z" required />
+                        <div class="error-msg" data-error-for="dni"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="field" style="grid-column: span 6">
+                        <label for="nombre">Nombre</label>
+                        <input id="nombre" type="text" placeholder="Nombre" required />
+                        <div class="error-msg" data-error-for="nombre"></div>
+                    </div>
+                    <div class="field" style="grid-column: span 6">
+                        <label for="apellidos">Apellidos</label>
+                        <input id="apellidos" type="text" placeholder="Apellidos" required />
+                        <div class="error-msg" data-error-for="apellidos"></div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="field" style="grid-column: span 6">
+                        <label for="fnac">Fecha de nacimiento</label>
+                        <input id="fnac" type="date" required />
+                        <div class="error-msg" data-error-for="fnac"></div>
+                    </div>
+                    <div class="field" style="grid-column: span 6">
+                        <label for="telefono">Teléfono</label>
+                        <input id="telefono" type="tel" inputmode="numeric" placeholder="600123123" required />
+                        <div class="error-msg" data-error-for="telefono"></div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="field" style="grid-column: span 12">
+                        <label for="obs">Observaciones</label>
+                        <textarea id="obs" placeholder="Notas relevantes"></textarea>
+                        <div class="error-msg" data-error-for="obs"></div>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="btn btn-primary" id="btnGuardar">Nueva cita</button>
+                    <button type="button" class="btn btn-secondary" id="btnReset" title="Limpia el formulario">Limpiar</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card" aria-labelledby="tabla-title">
+            <div class="card-header-actions">
+                <h2 id="tabla-title">Citas del día</h2>
+                <button class="btn btn-primary" id="btnNuevaCita">
+                    <i class="fa fa-plus"></i> Nueva cita
+                </button>
+            </div>
+            <div class="table-wrap">
+                <table id="tablaCitas">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Hora</th>
+                            <th>Paciente</th>
+                            <th>DNI</th>
+                            <th>F.Nac</th>
+                            <th>Teléfono</th>
+                            <th>Observaciones</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpoTabla"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div>
+            <strong>AlmelaDENT - Tu clínica dental</strong><br> Calle de la ortodoncia 12, 12100 Castellón · Tel: 964 000 000 · <span class="muted">clinica@dalmela.net</span>
+        </div>
+        <div class="muted">Trabajo de enfoque - Desarrollo Web en Entorno Cliente · 2025</div>
+    </footer>
+
+    <script src="src/app.js?v=1.0"></script>
+</body>
+
+</html>
